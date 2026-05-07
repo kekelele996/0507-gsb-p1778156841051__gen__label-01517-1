@@ -154,6 +154,10 @@ body {
     grid-template-rows: 1fr 1fr 1fr;
 }
 
+.left-column {
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+}
+
 .center-column {
     grid-template-rows: auto 1fr; /* 核心指标自适应高度，地图占满剩余 */
 }

@@ -21,6 +21,7 @@ from charts import (
     create_top5_chart,
     create_collect_trend_chart,
     create_language_chart,
+    create_create_time_distribution_chart,
 )
 
 # 配置日志
@@ -366,6 +367,23 @@ def chart_language():
         'play_counts': lang_stats['play_count'].tolist(),
     }
     return create_language_chart(data)
+
+
+@app.route('/api/chart/create-time-distribution', methods=['GET'])
+@chart_response
+def chart_create_time_distribution() -> str:
+    """pyecharts: 歌单创建时间分布折线图"""
+    logger.info("请求: pyecharts 歌单创建时间分布")
+    df = get_data()
+    monthly_create = df.groupby(['create_year', 'create_month']).size().reset_index(name='count')
+    monthly_create = monthly_create.sort_values(['create_year', 'create_month'])
+    monthly_create['label'] = monthly_create.apply(
+        lambda r: f"{int(r['create_year'])}年{int(r['create_month'])}月", axis=1)
+    data = {
+        'months': monthly_create['label'].tolist(),
+        'counts': monthly_create['count'].tolist(),
+    }
+    return create_create_time_distribution_chart(data)
 
 
 # 全局异常处理
