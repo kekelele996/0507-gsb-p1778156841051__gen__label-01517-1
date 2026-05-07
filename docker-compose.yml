@@ -1,0 +1,41 @@
+services:
+  # 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kugou-backend
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FORCE_CRAWL=false   # 设为 true 可先尝试爬取真实数据
+      - TARGET_COUNT=10000  # 目标数据量，不足时自动用模拟数据补齐
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9999/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kugou-network
+
+  # 前端服务
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: Dockerfile
+    container_name: kugou-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - kugou-network
+
+networks:
+  kugou-network:
+    driver: bridge

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酷狗音乐数据分析可视化大屏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 顶部标题 -->
+        <header class="dashboard-header">
+            <div class="current-time" id="currentTime"></div>
+            <div class="header-decoration left"></div>
+            <h1 class="main-title">
+                <span class="title-icon">🎵</span>
+                酷狗音乐数据分析可视化大屏
+                <span class="title-icon">🎵</span>
+            </h1>
+            <div class="header-decoration right"></div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="dashboard-main">
+            <!-- 左侧模块 -->
+            <section class="dashboard-column left-column">
+                <!-- 最受欢迎的歌单类型排行 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">📊</span>
+                        <h3>最受欢迎的歌单类型排行</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/type-ranking"></iframe>
+                    </div>
+                </div>
+
+                <!-- 歌单分享量和评论数变化 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">📈</span>
+                        <h3>歌单分享量和评论数变化</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/monthly-trend"></iframe>
+                    </div>
+                </div>
+
+                <!-- 歌单歌曲数量范围 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">🎼</span>
+                        <h3>歌单歌曲数量范围</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/song-count"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 中间模块 -->
+            <section class="dashboard-column center-column">
+                <!-- 核心数据指标区 -->
+                <div class="stats-card">
+                    <div class="card-header center">
+                        <span class="card-icon">📌</span>
+                        <h3>2025年核心数据指标</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item male">
+                            <div class="stat-icon">👨</div>
+                            <div class="stat-value" id="maleCount">0</div>
+                            <div class="stat-label">男生创建歌单数</div>
+                        </div>
+                        <div class="stat-item female">
+                            <div class="stat-icon">👩</div>
+                            <div class="stat-value" id="femaleCount">0</div>
+                            <div class="stat-label">女生创建歌单数</div>
+                        </div>
+                        <div class="stat-item total">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-value" id="totalPlaylists">0</div>
+                            <div class="stat-label">歌单总数</div>
+                        </div>
+                        <div class="stat-item plays">
+                            <div class="stat-icon">▶️</div>
+                            <div class="stat-value" id="totalPlays">0</div>
+                            <div class="stat-label">总播放量</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 地域分布模块 -->
+                <div class="chart-card map-card">
+                    <div class="card-header">
+                        <span class="card-icon">🗺️</span>
+                        <h3>地域分布</h3>
+                        <div class="year-selector">
+                            <label>年份筛选：</label>
+                            <select id="yearSelect">
+                                <option value="">全部年份</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body map-body">
+                        <div class="map-container">
+                            <iframe class="chart-iframe" id="chinaMapIframe" data-src="/api/chart/china-map"></iframe>
+                        </div>
+                        <div class="province-list" id="provinceList">
+                            <!-- 省份列表动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧模块 -->
+            <section class="dashboard-column right-column">
+                <!-- 最受欢迎的歌单TOP5 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">🏆</span>
+                        <h3>最受欢迎的歌单 TOP5</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/top5"></iframe>
+                    </div>
+                </div>
+
+                <!-- 歌单收藏量变化 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">❤️</span>
+                        <h3>歌单收藏量变化</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/collect-trend"></iframe>
+                    </div>
+                </div>
+
+                <!-- 语种类别歌单播放量 -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <span class="card-icon">🌍</span>
+                        <h3>语种类别歌单播放量</h3>
+                    </div>
+                    <div class="card-body">
+                        <iframe class="chart-iframe" data-src="/api/chart/language"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="dashboard-footer">
+            <span>数据来源：酷狗音乐 | 基于 pyecharts 数据分析与可视化毕业设计</span>
+        </footer>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">数据加载中...</div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
